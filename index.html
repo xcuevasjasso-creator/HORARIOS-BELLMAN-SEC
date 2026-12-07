@@ -1,14 +1,111 @@
 <!DOCTYPE html>
 <html>
-
-<html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JSFiddle su6vrwpq</title>
+  <title>Operational Weekly Planner Dashboard</title>
 
   <style>
-    
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.shift-morning {
+    background-color: #90ee90 !important;
+    color: #000000 !important;
+    font-weight: 600;
+}
+
+.shift-afternoon {
+    background-color: #7dd3fc !important;
+    color: #0369a1 !important;
+    font-weight: 600;
+}
+
+.shift-night {
+    background-color: #fed7aa !important;
+    color: #7c2d12 !important;
+    font-weight: 600;
+}
+
+.shift-vacation {
+    background-color: #ffff80 !important;
+    color: #854d0e !important;
+    font-weight: 600;
+}
+
+.shift-off {
+    background-color: #cbd5e1 !important;
+    color: #334155 !important;
+    font-weight: 600;
+}
+
+.shift-spa {
+    background-color: #f472b6 !important;
+    color: #500724 !important;
+    font-weight: 600;
+}
+
+.labor-warning {
+    box-shadow: inset 0 0 0 2px #ef4444 !important;
+    position: relative;
+    animation: pulseGlow 1.5s infinite;
+}
+
+.interactive-cell {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+}
+
+.interactive-cell:hover {
+    transform: scale(1.03);
+    z-index: 10;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    filter: brightness(1.05);
+}
+
+.interactive-btn {
+    transition: all 0.2s ease;
+}
+
+.interactive-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.interactive-btn:active {
+    transform: translateY(1px);
+}
+
+table th,
+table td {
+    width: 11.5%;
+}
+
+table td:first-child,
+table th:first-child {
+    width: 19% !important;
+}
+
+::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
   </style>
 
   
@@ -55,54 +152,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-                 
-        .shift-morning { background-color: #90ee90 !important; color: #000000 !important; font-weight: 600; }
-        .shift-afternoon { background-color: #7dd3fc !important; color: #0369a1 !important; font-weight: 600; }
-        .shift-night { background-color: #fed7aa !important; color: #7c2d12 !important; font-weight: 600; }
-        .shift-vacation { background-color: #ffff80 !important; color: #854d0e !important; font-weight: 600; }
-        .shift-off { background-color: #cbd5e1 !important; color: #334155 !important; font-weight: 600; }
-        .shift-spa { background-color: #f472b6 !important; color: #500724 !important; font-weight: 600; }
-                 
-        .labor-warning { box-shadow: inset 0 0 0 2px #ef4444 !important; position: relative; animation: pulseGlow 1.5s infinite; }
-                 
-        .interactive-cell {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            transform-origin: center;
-        }
-        .interactive-cell:hover {
-            transform: scale(1.03);
-            z-index: 10;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            filter: brightness(1.05);
-        }
-
-        .interactive-btn {
-            transition: all 0.2s ease;
-        }
-        .interactive-btn:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.08);
-        }
-        .interactive-btn:active {
-            transform: translateY(1px);
-        }
-
-        table th, table td {
-            width: 11.5%;
-            border: 1px solid #000000 !important;
-        }
-        table td:first-child, table th:first-child {
-            width: 19% !important;
-        }
-
-        ::-webkit-scrollbar { height: 6px; width: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    </style>
+    <!-- Si usas archivos locales fuera de JSFiddle, descomenta las dos líneas siguientes: -->
+    <!-- <link rel="stylesheet" href="./styles.css"> -->
+    <!-- <script src="./app.js" defer></script> -->
 </head>
 <body class="bg-slate-100 text-slate-800 h-full flex flex-col animate-slide-up overflow-x-hidden">
 
@@ -258,7 +310,7 @@
             </div>
             
             <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-center text-[11px] md:text-xs table-fixed border border-black" id="schedule-table"></table>
+                <table class="w-full border-collapse text-center text-[11px] md:text-xs table-fixed" id="schedule-table"></table>
             </div>
         </section>
     </main>
@@ -447,6 +499,11 @@
                     </select>
                     <input type="text" id="dinner-input-value" placeholder="Nombre de la cena..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none shadow-inner">
                 </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-2">Color de Fondo de la Celda</label>
+                    <div id="dinner-color-palette" class="grid grid-cols-8 gap-2"></div>
+                    <input type="hidden" id="dinner-color-value" value="#fbbf24">
+                </div>
             </div>
             <div class="bg-slate-50 px-6 py-3.5 flex justify-end space-x-2 border-t border-slate-200">
                 <button onclick="closeDinnerModal()" class="interactive-btn px-3.5 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">Cancelar</button>
@@ -480,810 +537,860 @@
             </div>
         </div>
     </div>
-
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyBFQpXUDLOW5wASnPeakVZgBJADaQIQhhI",
-            authDomain: "horarios-2f864.firebaseapp.com",
-            databaseURL: "https://horarios-2f864-default-rtdb.firebaseio.com",
-            projectId: "horarios-2f864",
-            storageBucket: "horarios-2f864.firebasestorage.app",
-            messagingSenderId: "1024713817331",
-            appId: "1:1024713817331:web:3e8203e0bffa6d7c758b86"
-        };
-
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
-        }
-        const database = firebase.database();
-
-        const initialStaffRegistry = [
-            {
-                name: "DIRECTOR DE OPERACIONES",
-                staff: [
-                    { name: "Daniel Cabrera", defaultShift: {text: "ON", type: "morning"} }
-                ]
-            },
-            {
-                name: "SPA",
-                staff: [
-                    { name: "Erik Benítez", defaultShift: {text: "7 am - 4 pm", type: "morning"} },
-                    { name: "Laura Peñaloza", defaultShift: {text: "OFF", type: "off"} }
-                ]
-            },
-            {
-                name: "BELLMANS",
-                staff: [
-                    { name: "Ignacio Montaño", defaultShift: {text: "7 am - 4 pm", type: "morning"} },
-                    { name: "Fernando Gonzalez", defaultShift: {text: "2 pm - 11 pm", type: "afternoon"} },
-                    { name: "Esteban Agundez", defaultShift: {text: "OFF", type: "off"} },
-                    { name: "Xasharitl Cuevas", defaultShift: {text: "7 am - 4 pm", type: "morning"} }
-                ]
-            },
-            {
-                name: "SEGURIDAD",
-                staff: [
-                    { name: "Juan Carlos Corazón", defaultShift: {text: "Vacaciones", type: "vacation"} },
-                    { name: "José Luis Huerta", defaultShift: {text: "OFF", type: "off"} },
-                    { name: "Francisco Tinajero", defaultShift: {text: "9 pm - 6 am", type: "night"} },
-                    { name: "Ulises De La Peña", defaultShift: {text: "6 am - 3 pm", type: "morning"} },
-                    { name: "Diego Gonzalez", defaultShift: {text: "2 pm - 11 pm", type: "afternoon"} }
-                ]
-            }
-        ];
-
-        const STORAGE_KEY = 'operational_schedule_data_v8';
-        let currentStartDate = getMondayDateStr(new Date());
-        let currentData = {
-            dinners: Array(7).fill("Beach House a la carte"),
-            events: Array(7).fill("--"),
-            occupancy: [24, 25, 15, 20, 28, 33, 31],
-            departments: []
-        };
-        let globalStaffRegistry = JSON.parse(JSON.stringify(initialStaffRegistry));
-
-        let activeEditCell = null;
-        let activeOccupancyIdx = null;
-        let activeDinnerIdx = null;
-        let activeEventIdx = null;
-        let autosaveTimer = null;
-        let currentListenerRef = null;
-        let staffListenerRef = null;
-
-        function getMondayDateStr(d) {
-            let date = new Date(d);
-            let day = date.getDay();
-            let diff = date.getDate() - day + (day === 0 ? -6 : 1);
-            let monday = new Date(date.setDate(diff));
-            let year = monday.getFullYear();
-            let month = String(monday.getMonth() + 1).padStart(2, '0');
-            let dayNum = String(monday.getDate()).padStart(2, '0');
-            return `${year}-${month}-${dayNum}`;
-        }
-
-        function initFirebaseSyncForCurrentWeek() {
-            const statusEl = document.getElementById('sync-status');
-            statusEl.textContent = "Conectando a Firebase...";
-            statusEl.className = "text-amber-400 font-medium animate-pulse";
-
-            let weekId = getMondayDateStr(new Date(currentStartDate + "T00:00:00"));
-            currentStartDate = weekId;
-
-            if (staffListenerRef) staffListenerRef.off();
-            staffListenerRef = database.ref('staff_registry');
-            staffListenerRef.on('value', (snapshot) => {
-                const regData = snapshot.val();
-                if (regData && Array.isArray(regData)) {
-                    globalStaffRegistry = regData;
-                } else {
-                    database.ref('staff_registry').set(initialStaffRegistry);
-                    globalStaffRegistry = JSON.parse(JSON.stringify(initialStaffRegistry));
-                }
-                loadWeekData(weekId);
-            }, (error) => {
-                let localStaff = localStorage.getItem(STORAGE_KEY + '_global_staff');
-                if (localStaff) {
-                    try { globalStaffRegistry = JSON.parse(localStaff); } catch(e) {}
-                }
-                loadWeekData(weekId);
-            });
-        }
-
-        function loadWeekData(weekId) {
-            if (currentListenerRef) currentListenerRef.off();
-            currentListenerRef = database.ref('schedules/' + weekId);
-
-            currentListenerRef.on('value', (snapshot) => {
-                const firebaseData = snapshot.val();
-                const statusEl = document.getElementById('sync-status');
-                
-                if (firebaseData && firebaseData.occupancy) {
-                    currentData = firebaseData;
-                    reconcileDepartmentsWithGlobalStaff();
-                    statusEl.textContent = "Sincronizado con Firebase en tiempo real";
-                    statusEl.className = "text-emerald-400 font-medium";
-                } else {
-                    currentData = {
-                        startDate: weekId,
-                        dinners: ["Beach House a la carte", "Beach House a la carte", "Beach House a la carte", "Beach House a la carte", "Burger Night at Bouchie's", "Nursery", "Beach House a la carte"],
-                        events: Array(7).fill("--"),
-                        occupancy: [24, 25, 15, 20, 28, 33, 31],
-                        departments: JSON.parse(JSON.stringify(globalStaffRegistry))
-                    };
-                    currentData.departments.forEach(dept => {
-                        dept.staff.forEach(st => {
-                            let def = st.defaultShift || {text: "OFF", type: "off"};
-                            st.shifts = Array(7).fill(JSON.parse(JSON.stringify(def)));
-                        });
-                    });
-                    database.ref('schedules/' + weekId).set(currentData);
-                    statusEl.textContent = "Sincronizado con Firebase (Nuevo)";
-                    statusEl.className = "text-emerald-400 font-medium";
-                }
-                renderApp();
-                document.getElementById('last-update-time').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-            }, (error) => {
-                document.getElementById('sync-status').textContent = "Modo Offline (LocalStorage)";
-                document.getElementById('sync-status').className = "text-rose-400 font-medium";
-                loadFallbackLocal(weekId);
-            });
-        }
-
-        function reconcileDepartmentsWithGlobalStaff() {
-            let updatedDepts = [];
-            globalStaffRegistry.forEach(gDept => {
-                let existingDept = currentData.departments.find(d => d.name === gDept.name);
-                let staffList = [];
-                gDept.staff.forEach(gStaff => {
-                    let existingStaff = existingDept ? existingDept.staff.find(s => s.name === gStaff.name) : null;
-                    if (existingStaff) {
-                        staffList.push(existingStaff);
-                    } else {
-                        let def = gStaff.defaultShift || {text: "OFF", type: "off"};
-                        staffList.push({
-                            name: gStaff.name,
-                            defaultShift: def,
-                            shifts: Array(7).fill(JSON.parse(JSON.stringify(def)))
-                        });
-                    }
-                });
-                updatedDepts.push({ name: gDept.name, staff: staffList });
-            });
-            currentData.departments = updatedDepts;
-        }
-
-        function loadFallbackLocal(weekId) {
-            const local = localStorage.getItem(STORAGE_KEY + '_' + weekId);
-            if (local) {
-                try { currentData = JSON.parse(local); } catch(e) {}
-            }
-            renderApp();
-        }
-
-        function getFormattedWeekDays() {
-            const daysNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-            const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-
-            let baseDate = new Date(currentStartDate + "T00:00:00");
-            let formattedDays = [];
-            let weekDates = [];
-
-            for (let i = 0; i < 7; i++) {
-                let d = new Date(baseDate);
-                d.setDate(baseDate.getDate() + i);
-                weekDates.push(new Date(d));
-                formattedDays.push(`${daysNames[i]} ${d.getDate()}`);
-            }
-
-            let startD = weekDates[0];
-            let endD = weekDates[6];
-            let titleRange = (startD.getMonth() === endD.getMonth()) 
-                ? `${monthNames[startD.getMonth()]} ${startD.getDate()} – ${endD.getDate()}, ${endD.getFullYear()}`
-                : `${monthNames[startD.getMonth()]} ${startD.getDate()} – ${monthNames[endD.getMonth()]} ${endD.getDate()}, ${endD.getFullYear()}`;
-
-            return { days: formattedDays, weekTitle: `Horario ${titleRange}` };
-        }
-
-        function saveData() {
-            let weekId = getMondayDateStr(new Date(currentStartDate + "T00:00:00"));
-            localStorage.setItem(STORAGE_KEY + '_' + weekId, JSON.stringify(currentData));
-            localStorage.setItem(STORAGE_KEY + '_global_staff', JSON.stringify(globalStaffRegistry));
-            
-            database.ref('staff_registry').set(globalStaffRegistry).catch(e => {});
-            database.ref('schedules/' + weekId).set(currentData).catch(e => {});
-        }
-
-        function triggerAutosave() {
-            if (autosaveTimer) clearTimeout(autosaveTimer);
-            autosaveTimer = setTimeout(() => saveData(), 800);
-        }
-
-        function manualSaveData() {
-            if (autosaveTimer) clearTimeout(autosaveTimer);
-            saveData();
-            showToast("¡Cambios guardados y sincronizados en Firebase!");
-        }
-
-        function showToast(message) {
-            const toast = document.createElement('div');
-            toast.className = 'fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center space-x-2 animate-bounce';
-            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${message}</span>`;
-            document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
-        }
-
-        // --- GESTIÓN GLOBAL DE PERSONAL Y DEPARTAMENTOS ---
-        function openStaffManagerModal() {
-            renderStaffManagerList();
-            renderDepartmentSelectOptions();
-            document.getElementById('staff-manager-modal').classList.remove('hidden');
-        }
-        function closeStaffManagerModal() { document.getElementById('staff-manager-modal').classList.add('hidden'); }
-
-        function renderDepartmentSelectOptions() {
-            const selectEl = document.getElementById('new-staff-dept');
-            let html = '';
-            globalStaffRegistry.forEach(dept => {
-                html += `<option value="${dept.name}">${dept.name}</option>`;
-            });
-            selectEl.innerHTML = html;
-        }
-
-        function addNewDepartment() {
-            const inputEl = document.getElementById('new-dept-name');
-            const deptName = inputEl.value.trim().toUpperCase();
-
-            if(!deptName) {
-                showToast("Por favor ingresa el nombre del departamento.");
-                return;
-            }
-
-            let exists = globalStaffRegistry.some(d => d.name === deptName);
-            if(exists) {
-                showToast("Este departamento ya existe.");
-                return;
-            }
-
-            globalStaffRegistry.push({
-                name: deptName,
-                staff: []
-            });
-
-            triggerAutosave();
-            reconcileDepartmentsWithGlobalStaff();
-            renderApp();
-            renderStaffManagerList();
-            renderDepartmentSelectOptions();
-            inputEl.value = "";
-            showToast(`Departamento ${deptName} creado globalmente.`);
-        }
-
-        function addNewStaffMember() {
-            const nameInput = document.getElementById('new-staff-name');
-            const deptSelect = document.getElementById('new-staff-dept');
-            const name = nameInput.value.trim();
-            const deptName = deptSelect.value;
-
-            if(!name) {
-                showToast("Por favor ingresa el nombre del colaborador.");
-                return;
-            }
-
-            const gDept = globalStaffRegistry.find(d => d.name === deptName);
-            if(gDept) {
-                gDept.staff.push({
-                    name: name,
-                    defaultShift: {text: "OFF", type: "off"},
-                    shifts: Array(7).fill({text: "OFF", type: "off"})
-                });
-                triggerAutosave();
-                reconcileDepartmentsWithGlobalStaff();
-                renderApp();
-                renderStaffManagerList();
-                nameInput.value = "";
-                showToast(`Colaborador ${name} registrado globalmente.`);
-            }
-        }
-
-        function deleteStaffMember(dIdx, sIdx) {
-            let staffName = globalStaffRegistry[dIdx].staff[sIdx].name;
-            if(confirm(`¿Eliminar permanentemente a ${staffName} de la plantilla global?`)) {
-                globalStaffRegistry[dIdx].staff.splice(sIdx, 1);
-                triggerAutosave();
-                reconcileDepartmentsWithGlobalStaff();
-                renderApp();
-                renderStaffManagerList();
-                showToast("Colaborador eliminado.");
-            }
-        }
-
-        function deleteDepartment(dIdx) {
-            let deptName = globalStaffRegistry[dIdx].name;
-            if(confirm(`¿Estás seguro de eliminar el departamento ${deptName} y todo su personal?`)) {
-                globalStaffRegistry.splice(dIdx, 1);
-                triggerAutosave();
-                reconcileDepartmentsWithGlobalStaff();
-                renderApp();
-                renderStaffManagerList();
-                renderDepartmentSelectOptions();
-                showToast("Departamento eliminado.");
-            }
-        }
-
-        function renderStaffManagerList() {
-            const container = document.getElementById('staff-manager-list');
-            let html = '';
-
-            globalStaffRegistry.forEach((dept, dIdx) => {
-                html += `<div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">`;
-                html += `<div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex justify-between items-center">`;
-                html += `<span class="text-xs font-bold text-slate-800 uppercase tracking-wide"><i class="fa-solid fa-users-rectangle mr-1.5 text-indigo-600"></i> ${dept.name} (${dept.staff.length})</span>`;
-                if(globalStaffRegistry.length > 1) {
-                    html += `<button onclick="deleteDepartment(${dIdx})" class="text-rose-500 hover:text-rose-700 text-xs px-2 py-1 rounded transition" title="Eliminar departamento"><i class="fa-solid fa-trash-can mr-1"></i> Eliminar Área</button>`;
-                }
-                html += `</div>`;
-                html += `<div class="p-3 divide-y divide-slate-100">`;
-
-                if(dept.staff.length === 0) {
-                    html += `<p class="text-xs text-slate-400 py-2 text-center italic">Sin personal en este departamento.</p>`;
-                } else {
-                    dept.staff.forEach((member, sIdx) => {
-                        html += `<div class="py-2 flex items-center justify-between gap-3">`;
-                        html += `<span class="text-xs font-semibold text-slate-700">${member.name}</span>`;
-                        html += `<button onclick="deleteStaffMember(${dIdx}, ${sIdx})" class="text-rose-500 hover:text-rose-700 text-xs px-2 py-1 rounded hover:bg-rose-50 transition" title="Eliminar empleado"><i class="fa-solid fa-user-minus"></i></button>`;
-                        html += `</div>`;
-                    });
-                }
-                html += `</div></div>`;
-            });
-
-            container.innerHTML = html;
-        }
-
-        // --- AUTO-PLANIFICADOR INTELIGENTE CON BLOQUES ESTABLES E INERCIA DE TURNO ---
-        function autoPlanWeek() {
-            if(!confirm("¿Ejecutar Auto-Planificador con bloques estables e inercia de turno (Regla de Oro)?")) return;
-
-            let occupancyWithIndex = currentData.occupancy.map((occ, idx) => ({ occ, idx }));
-            occupancyWithIndex.sort((a, b) => a.occ - b.occ);
-            
-            let calmDay1 = occupancyWithIndex[0].idx;
-            let calmDay2 = occupancyWithIndex[1].idx;
-
-            currentData.departments.forEach(dept => {
-                let deptNameUpper = dept.name.toUpperCase();
-                
-                if (deptNameUpper.includes("SEGURIDAD") || deptNameUpper.includes("BELLMANS")) {
-                    let staffList = dept.staff;
-
-                    staffList.forEach((member, staffIdx) => {
-                        let isVacation = member.shifts.some(s => s.type === 'vacation');
-                        if (isVacation) return;
-
-                        let assignedShift;
-                        if (deptNameUpper.includes("SEGURIDAD")) {
-                            let blockType = staffIdx % 3;
-                            if (blockType === 0) assignedShift = { text: "6 am - 3 pm", type: "morning" };
-                            else if (blockType === 1) assignedShift = { text: "2 pm - 11 pm", type: "afternoon" };
-                            else assignedShift = { text: "9 pm - 6 am", type: "night" };
-                        } else {
-                            let blockType = staffIdx % 2;
-                            if (blockType === 0) assignedShift = { text: "7 am - 4 pm", type: "morning" };
-                            else assignedShift = { text: "2 pm - 11 pm", type: "afternoon" };
-                        }
-
-                        for (let d = 0; d < 7; d++) {
-                            member.shifts[d] = JSON.parse(JSON.stringify(assignedShift));
-                        }
-
-                        let offDay1 = (calmDay1 + staffIdx) % 7;
-                        let offDay2 = (calmDay2 + staffIdx * 2) % 7;
-                        if (offDay1 === offDay2) {
-                            offDay2 = (offDay2 + 1) % 7;
-                        }
-
-                        member.shifts[offDay1] = { text: "OFF", type: "off" };
-                        member.shifts[offDay2] = { text: "OFF", type: "off" };
-                    });
-                }
-            });
-
-            ensureInbreakableCoverage();
-
-            triggerAutosave();
-            renderApp();
-            showToast("✨ ¡Auto-Planificador con bloques estables aplicado con éxito!");
-        }
-
-        function ensureInbreakableCoverage() {
-            currentData.departments.forEach(dept => {
-                let deptName = dept.name.toUpperCase();
-                if (deptName.includes("SEGURIDAD") || deptName.includes("BELLMANS")) {
-                    for (let d = 0; d < 7; d++) {
-                        let hasMorning = false, hasAfternoon = false, hasNight = deptName.includes("BELLMANS") ? true : false;
-                        
-                        dept.staff.forEach(st => {
-                            if (!st.shifts[d].text.includes('Vacaciones')) {
-                                let sType = st.shifts[d].type;
-                                if (sType === 'morning') hasMorning = true;
-                                if (sType === 'afternoon') hasAfternoon = true;
-                                if (sType === 'night') hasNight = true;
-                            }
-                        });
-
-                        if (!hasMorning) {
-                            let available = dept.staff.find(st => st.shifts[d].text.includes('OFF') && !st.shifts[d].text.includes('Vacaciones'));
-                            if (available) {
-                                available.shifts[d] = deptName.includes("SEGURIDAD") ? { text: "6 am - 3 pm", type: "morning" } : { text: "7 am - 4 pm", type: "morning" };
-                            }
-                        }
-                        if (!hasAfternoon) {
-                            let available = dept.staff.find(st => st.shifts[d].text.includes('OFF') && !st.shifts[d].text.includes('Vacaciones'));
-                            if (available) {
-                                available.shifts[d] = { text: "2 pm - 11 pm", type: "afternoon" };
-                            }
-                        }
-                        if (deptName.includes("SEGURIDAD") && !hasNight) {
-                            let available = dept.staff.find(st => st.shifts[d].text.includes('OFF') && !st.shifts[d].text.includes('Vacaciones'));
-                            if (available) {
-                                available.shifts[d] = { text: "9 pm - 6 am", type: "night" };
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function renderApp() {
-            if (!currentData || !currentData.departments || !currentData.occupancy) return;
-
-            const weekInfo = getFormattedWeekDays();
-            document.getElementById('table-main-title').textContent = weekInfo.weekTitle;
-            document.getElementById('week-display-label').textContent = weekInfo.weekTitle.replace("Horario ", "");
-
-            let totalStaffCount = 0;
-            currentData.departments.forEach(d => totalStaffCount += d.staff.length);
-            document.getElementById('total-staff-count').innerHTML = `${totalStaffCount} <span class="text-[11px] font-normal text-slate-500">empleados</span>`;
-
-            const table = document.getElementById('schedule-table');
-            let html = '';
-
-            html += `<tr class="bg-teal-400 text-slate-900 font-bold border-b border-black">`;
-            html += `<td class="py-2 px-3 border border-black">Días</td>`;
-            weekInfo.days.forEach(day => html += `<td class="py-2 px-2 border border-black">${day}</td>`);
-            html += `</tr>`;
-
-            html += `<tr class="bg-amber-400 text-slate-900 font-bold border-b border-black">`;
-            html += `<td class="py-2.5 px-3 border border-black">Dinners</td>`;
-            currentData.dinners.forEach((dinner, idx) => {
-                html += `<td class="py-2 px-2 border border-black text-[11px] font-semibold cursor-pointer hover:bg-amber-300 transition relative group" onclick="openDinnerModal(${idx})">`;
-                html += `<div class="whitespace-normal leading-tight px-1"><span>${dinner}</span></div><span class="absolute right-1 top-1 opacity-0 group-hover:opacity-100 text-[9px] text-amber-900"><i class="fa-solid fa-pen"></i></span></td>`;
-            });
-            html += `</tr>`;
-
-            html += `<tr class="bg-teal-300 text-slate-900 font-medium border-b border-black">`;
-            html += `<td class="py-2.5 px-3 border border-black font-semibold">Evento</td>`;
-            currentData.events.forEach((ev, idx) => {
-                html += `<td class="py-2 px-2 border border-black cursor-pointer hover:bg-teal-200 transition relative group" onclick="openEventModal(${idx})">`;
-                html += `<div class="whitespace-normal leading-tight px-1"><span>${ev}</span></div><span class="absolute right-1 top-1 opacity-0 group-hover:opacity-100 text-[9px] text-teal-900"><i class="fa-solid fa-pen"></i></span></td>`;
-            });
-            html += `</tr>`;
-
-            html += `<tr class="bg-sky-400 text-slate-900 font-bold border-b-2 border-black">`;
-            html += `<td class="py-2 px-3 border border-black">BH Ocupación</td>`;
-            currentData.occupancy.forEach((occ, idx) => {
-                html += `<td class="py-2 px-2 border border-black font-bold text-indigo-950 cursor-pointer hover:bg-sky-300 transition relative group" onclick="openOccupancyModal(${idx})">`;
-                html += `<span>${occ}</span><span class="absolute right-1 top-1 opacity-0 group-hover:opacity-100 text-[9px] text-indigo-900"><i class="fa-solid fa-pen"></i></span></td>`;
-            });
-            html += `</tr>`;
-
-            currentData.departments.forEach((dept, dIdx) => {
-                html += `<tr class="bg-indigo-950 text-white font-bold text-left"><td colspan="8" class="py-2 px-3 tracking-wider text-[11px] uppercase border border-black">${dept.name}</td></tr>`;
-
-                dept.staff.forEach((member, sIdx) => {
-                    html += `<tr class="border-b border-black hover:bg-slate-50/80 transition">`;
-                    html += `<td class="py-2 px-3 font-semibold text-slate-700 text-left border border-black bg-slate-50/60 truncate">${member.name}</td>`;
-                    
-                    member.shifts.forEach((shift, dayIdx) => {
-                        let cssClass = '';
-                        if(shift.type === 'morning') cssClass = 'shift-morning';
-                        else if(shift.type === 'afternoon') cssClass = 'shift-afternoon';
-                        else if(shift.type === 'night') cssClass = 'shift-night';
-                        else if(shift.type === 'vacation') cssClass = 'shift-vacation';
-                        else if(shift.type === 'off') cssClass = 'shift-off';
-                        else if(shift.type === 'spa') cssClass = 'shift-spa';
-
-                        html += `<td class="py-2 px-1.5 border border-black text-[11px] relative has-tooltip cursor-pointer interactive-cell rounded-none m-0 ${cssClass}" onclick="openEditModal(${dIdx}, ${sIdx}, ${dayIdx})">`;
-                        html += `<div class="whitespace-normal leading-tight">${shift.text.replace('\n', '<br>')}</div></td>`;
-                    });
-                    html += `</tr>`;
-                });
-            });
-
-            table.innerHTML = html;
-            renderPeakIndicators(weekInfo.days);
-            calculateLaborWarnings(weekInfo.days);
-            runOperationalIntelligence(weekInfo.days);
-        }
-
-        // --- MOTOR DE INTELIGENCIA OPERATIVA ---
-        function getOccupancyCategory(occ) {
-            if (occ < 50) return { label: "Muy Baja", class: "bg-blue-100 text-blue-800 border-blue-300" };
-            if (occ < 90) return { label: "Normal", class: "bg-emerald-100 text-emerald-800 border-emerald-300" };
-            if (occ < 150) return { label: "Media", class: "bg-amber-100 text-amber-800 border-amber-300" };
-            if (occ < 250) return { label: "Alta", class: "bg-orange-100 text-orange-800 border-orange-300" };
-            return { label: "Extrema", class: "bg-rose-100 text-rose-800 border-rose-300 font-bold" };
-        }
-
-        function runOperationalIntelligence(daysList) {
-            let shortages = [];
-            let surpluses = [];
-            let recommendations = [];
-
-            currentData.occupancy.forEach((occ, dayIdx) => {
-                let dayName = daysList[dayIdx];
-                let eventText = currentData.events[dayIdx] || "--";
-                let cat = getOccupancyCategory(occ);
-
-                let activeStaff = 0;
-                currentData.departments.forEach(dept => {
-                    dept.staff.forEach(st => {
-                        if (!st.shifts[dayIdx].text.includes('OFF') && !st.shifts[dayIdx].text.includes('Vacaciones')) {
-                            activeStaff++;
-                        }
-                    });
-                });
-
-                if (occ >= 150 || eventText !== "--") {
-                    shortages.push({
-                        title: `Refuerzo Requerido en ${dayName}`,
-                        desc: `Ocupación ${cat.label} (${occ} pax)${eventText !== '--' ? ' con Evento: ' + eventText : ''}. Plantilla activa: ${activeStaff} elementos.`
-                    });
-                }
-
-                if (occ < 90 && activeStaff > 9) {
-                    surpluses.push({
-                        title: `Exceso Operativo en ${dayName}`,
-                        desc: `Ocupación ${cat.label} (${occ} huéspedes) con ${activeStaff} elementos. Oportunidad de rotar descansos.`
-                    });
-                }
-            });
-
-            const maxOcc = Math.max(...currentData.occupancy);
-            const maxIdx = currentData.occupancy.indexOf(maxOcc);
-            recommendations.push({
-                title: `Pico Semanal (${daysList[maxIdx]})`,
-                desc: `Se registran ${maxOcc} huéspedes. Asegurar supervisión en accesos de seguridad y apoyo total en Bellman.`
-            });
-
-            document.getElementById('shortage-count').textContent = shortages.length;
-            document.getElementById('shortage-alerts-list').innerHTML = shortages.length === 0 ? `<p class="text-xs text-indigo-300 italic">Sin alertas de escasez.</p>` : shortages.map(s => `<div class="bg-rose-950/60 p-2.5 rounded-lg border border-rose-800/60"><strong class="text-rose-200 block text-[11px]">${s.title}</strong><span class="text-rose-300/90 text-[10px]">${s.desc}</span></div>`).join('');
-
-            document.getElementById('surplus-count').textContent = surpluses.length;
-            document.getElementById('surplus-alerts-list').innerHTML = surpluses.length === 0 ? `<p class="text-xs text-indigo-300 italic">Sin excesos detectados.</p>` : surpluses.map(s => `<div class="bg-sky-950/60 p-2.5 rounded-lg border border-sky-800/60"><strong class="text-sky-200 block text-[11px]">${s.title}</strong><span class="text-sky-300/90 text-[10px]">${s.desc}</span></div>`).join('');
-
-            document.getElementById('recommendations-list').innerHTML = recommendations.map(r => `<div class="bg-emerald-950/50 p-2.5 rounded-lg border border-emerald-800/50"><strong class="text-emerald-200 block text-[11px]">${r.title}</strong><span class="text-emerald-300/90 text-[10px]">${r.desc}</span></div>`).join('');
-        }
-
-        function calculateLaborWarnings(daysList) {
-            let warnings = [];
-            if (currentData && currentData.departments) {
-                currentData.departments.forEach(dept => {
-                    let deptName = dept.name.toUpperCase();
-                    if (deptName.includes("SEGURIDAD") || deptName.includes("BELLMANS")) {
-                        for (let d = 0; d < 7; d++) {
-                            let hasMorning = false, hasAfternoon = false, hasNight = deptName.includes("BELLMANS") ? true : false;
-                            dept.staff.forEach(st => {
-                                if (!st.shifts[d].text.includes('Vacaciones')) {
-                                    let sType = st.shifts[d].type;
-                                    if (sType === 'morning') hasMorning = true;
-                                    if (sType === 'afternoon') hasAfternoon = true;
-                                    if (sType === 'night') hasNight = true;
-                                }
-                            });
-                            if (!hasMorning || !hasAfternoon || !hasNight) {
-                                warnings.push({ title: `${dept.name} (${daysList[d]})`, desc: `Falta cobertura obligatoria en algún turno crítico.` });
-                            }
-                        }
-                    }
-                });
-            }
-            document.getElementById('labor-warnings-count').textContent = warnings.length;
-            const warningsContent = document.getElementById('warnings-content');
-            if (warningsContent) {
-                warningsContent.innerHTML = warnings.length === 0 ? `<p class="text-xs text-slate-500 text-center py-4">¡Excelente! Cobertura 24/7 garantizada y turnos cubiertos correctamente.</p>` : warnings.map(w => `<div class="p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-start space-x-3"><div class="text-amber-600 mt-0.5"><i class="fa-solid fa-triangle-exclamation"></i></div><div><h4 class="text-xs font-bold text-amber-900">${w.title}</h4><p class="text-xs text-amber-800 mt-0.5">${w.desc}</p></div></div>`).join('');
-            }
-        }
-
-        function changeWeek(direction) {
-            let baseDate = new Date(currentStartDate + "T00:00:00");
-            baseDate.setDate(baseDate.getDate() + (direction * 7));
-            currentStartDate = getMondayDateStr(baseDate);
-            initFirebaseSyncForCurrentWeek();
-            showToast(direction > 0 ? "Avanzando a la semana siguiente..." : "Retrocediendo a la semana anterior...");
-        }
-
-        // --- MODALES Y ACCIONES ---
-        function openOccupancyModal(idx) {
-            activeOccupancyIdx = idx;
-            const weekInfo = getFormattedWeekDays();
-            document.getElementById('occupancy-target-label').textContent = `Ocupación para ${weekInfo.days[idx]}`;
-            document.getElementById('occupancy-input-value').value = currentData.occupancy[idx];
-            document.getElementById('occupancy-modal').classList.remove('hidden');
-        }
-        function closeOccupancyModal() { document.getElementById('occupancy-modal').classList.add('hidden'); activeOccupancyIdx = null; }
-        function saveOccupancyEdit() {
-            if(activeOccupancyIdx === null) return;
-            let val = parseInt(document.getElementById('occupancy-input-value').value);
-            if(!isNaN(val)) {
-                currentData.occupancy[activeOccupancyIdx] = val;
-                triggerAutosave();
-                renderApp();
-                showToast("Ocupación actualizada.");
-            }
-            closeOccupancyModal();
-        }
-
-        function openDinnerModal(idx) {
-            activeDinnerIdx = idx;
-            const weekInfo = getFormattedWeekDays();
-            document.getElementById('dinner-target-label').textContent = `Dinner para ${weekInfo.days[idx]}`;
-            document.getElementById('dinner-input-value').value = currentData.dinners[idx];
-            document.getElementById('dinner-modal').classList.remove('hidden');
-        }
-        function onDinnerPresetChange() {
-            let sel = document.getElementById('dinner-preset-select').value;
-            let inp = document.getElementById('dinner-input-value');
-            if(sel !== "Custom") { inp.value = sel; inp.disabled = true; } else { inp.disabled = false; inp.value = ""; inp.focus(); }
-        }
-        function closeDinnerModal() { document.getElementById('dinner-modal').classList.add('hidden'); activeDinnerIdx = null; }
-        function saveDinnerEdit() {
-            if(activeDinnerIdx === null) return;
-            let val = document.getElementById('dinner-input-value').value.trim();
-            if(val) {
-                currentData.dinners[activeDinnerIdx] = val;
-                triggerAutosave();
-                renderApp();
-                showToast("Dinner actualizado.");
-            }
-            closeDinnerModal();
-        }
-
-        function openEventModal(idx) {
-            activeEventIdx = idx;
-            const weekInfo = getFormattedWeekDays();
-            document.getElementById('event-target-label').textContent = `Evento para ${weekInfo.days[idx]}`;
-            document.getElementById('event-input-value').value = currentData.events[idx];
-            document.getElementById('event-modal').classList.remove('hidden');
-        }
-        function onEventPresetChange() {
-            let sel = document.getElementById('event-preset-select').value;
-            let inp = document.getElementById('event-input-value');
-            if(sel !== "Custom") { inp.value = sel; inp.disabled = true; } else { inp.disabled = false; inp.value = ""; inp.focus(); }
-        }
-        function closeEventModal() { document.getElementById('event-modal').classList.add('hidden'); activeEventIdx = null; }
-        function saveEventEdit() {
-            if(activeEventIdx === null) return;
-            let val = document.getElementById('event-input-value').value.trim();
-            if(val) {
-                currentData.events[activeEventIdx] = val;
-                triggerAutosave();
-                renderApp();
-                showToast("Evento actualizado.");
-            }
-            closeEventModal();
-        }
-
-        function renderPeakIndicators(daysList) {
-            const container = document.getElementById('peak-occupancy-indicators');
-            let html = '';
-            currentData.occupancy.forEach((occ, idx) => {
-                let dayShort = daysList[idx].split(' ')[0].substring(0,3);
-                let cat = getOccupancyCategory(occ);
-                html += `<div class="p-1.5 rounded-lg border ${cat.class} flex flex-col items-center justify-center">`;
-                html += `<span class="text-[9px] uppercase font-semibold">${dayShort}</span><span class="text-xs font-bold mt-0.5">${occ}</span></div>`;
-            });
-            container.innerHTML = html;
-        }
-
-        function toggleIntelligencePanel() {
-            const body = document.getElementById('intelligence-panel-body');
-            const chevron = document.getElementById('intel-chevron');
-            const text = document.getElementById('intel-toggle-text');
-            if(body.classList.contains('hidden')) {
-                body.classList.remove('hidden');
-                chevron.className = "fa-solid fa-chevron-down mr-1.5";
-                text.textContent = "Ocultar Panel";
-            } else {
-                body.classList.add('hidden');
-                chevron.className = "fa-solid fa-chevron-right mr-1.5";
-                text.textContent = "Mostrar Panel";
-            }
-        }
-
-        function openWarningsModal() { document.getElementById('warnings-modal').classList.remove('hidden'); }
-        function closeWarningsModal() { document.getElementById('warnings-modal').classList.add('hidden'); }
-        function openSummaryModal() { document.getElementById('summary-modal').classList.remove('hidden'); }
-        function closeSummaryModal() { document.getElementById('summary-modal').classList.add('hidden'); }
-        
-        function openEditModal(dIdx, sIdx, dayIdx) {
-            activeEditCell = {dIdx, sIdx, dayIdx};
-            const shift = currentData.departments[dIdx].staff[sIdx].shifts[dayIdx];
-            document.getElementById('edit-target-label').textContent = `${currentData.departments[dIdx].staff[sIdx].name}`;
-            document.getElementById('edit-input-value').value = shift.text;
-            document.getElementById('edit-note-value').value = "";
-            document.getElementById('edit-modal').classList.remove('hidden');
-        }
-        function closeEditModal() { document.getElementById('edit-modal').classList.add('hidden'); }
-
-        function selectPresetShift(txt, type) {
-            if(!activeEditCell) return;
-            const {dIdx, sIdx, dayIdx} = activeEditCell;
-            currentData.departments[dIdx].staff[sIdx].shifts[dayIdx] = {text: txt, type: type};
-            triggerAutosave();
-            renderApp();
-            closeEditModal();
-            showToast("Turno actualizado.");
-        }
-
-        function saveCellEdit() {
-            if(!activeEditCell) return;
-            const {dIdx, sIdx, dayIdx} = activeEditCell;
-            let mainVal = document.getElementById('edit-input-value').value.trim();
-            let noteVal = document.getElementById('edit-note-value').value.trim();
-
-            let finalVal = mainVal;
-            let detectedType = 'morning';
-
-            if(mainVal.includes('pm') || mainVal.includes('PM')) detectedType = 'afternoon';
-            if(mainVal.includes('9 pm') || mainVal.includes('11 pm')) detectedType = 'night';
-            if(mainVal.toUpperCase() === 'OFF') detectedType = 'off';
-            if(mainVal.toUpperCase().includes('VACACIONES')) detectedType = 'vacation';
-            if(mainVal.includes('9 am - 6 pm')) detectedType = 'spa';
-
-            if(noteVal) {
-                if(!noteVal.startsWith('(')) noteVal = '(' + noteVal;
-                if(!noteVal.endsWith(')')) noteVal = noteVal + ')';
-                finalVal = mainVal + '\n' + noteVal;
-            }
-
-            currentData.departments[dIdx].staff[sIdx].shifts[dayIdx] = {text: finalVal, type: detectedType};
-            triggerAutosave();
-            renderApp();
-            closeEditModal();
-            showToast("Turno guardado con éxito.");
-        }
-
-        function exportToWhatsApp() {
-            showToast("Generando imagen completa...");
-            const targetEl = document.getElementById('schedule-export-container');
-            
-            html2canvas(targetEl, { 
-                scale: 2, 
-                useCORS: true,
-                windowWidth: targetEl.scrollWidth,
-                onclone: (clonedDoc) => {
-                    let clonedEl = clonedDoc.getElementById('schedule-export-container');
-                    clonedEl.style.maxHeight = 'none';
-                    clonedEl.style.overflow = 'visible';
-                }
-            }).then(canvas => {
-                const link = document.createElement('a');
-                link.download = 'Horario_Operativo_BeachHouse.png';
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-            });
-        }
-
-        window.onload = function() {
-            initFirebaseSyncForCurrentWeek();
-        };
-    </script>
 </body>
 </html>
 
   <script>
-    
+    const firebaseConfig = {
+    apiKey: "AIzaSyBFQpXUDLOW5wASnPeakVZgBJADaQIQhhI",
+    authDomain: "horarios-2f864.firebaseapp.com",
+    databaseURL: "https://horarios-2f864-default-rtdb.firebaseio.com",
+    projectId: "horarios-2f864",
+    storageBucket: "horarios-2f864.firebasestorage.app",
+    messagingSenderId: "1024713817331",
+    appId: "1:1024713817331:web:3e8203e0bffa6d7c758b86"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+const database = firebase.database();
+
+const initialStaffRegistry = [
+    {
+        name: "DIRECTOR DE OPERACIONES",
+        staff: [
+            { name: "Daniel Cabrera", defaultShift: { text: "ON", type: "morning" } }
+        ]
+    },
+    {
+        name: "SPA",
+        staff: [
+            { name: "Erik Benítez", defaultShift: { text: "7 am - 4 pm", type: "morning" } },
+            { name: "Laura Peñaloza", defaultShift: { text: "OFF", type: "off" } }
+        ]
+    },
+    {
+        name: "BELLMANS",
+        staff: [
+            { name: "Ignacio Montaño", defaultShift: { text: "7 am - 4 pm", type: "morning" } },
+            { name: "Fernando Gonzalez", defaultShift: { text: "2 pm - 11 pm", type: "afternoon" } },
+            { name: "Esteban Agundez", defaultShift: { text: "OFF", type: "off" } },
+            { name: "Xasharitl Cuevas", defaultShift: { text: "7 am - 4 pm", type: "morning" } }
+        ]
+    },
+    {
+        name: "SEGURIDAD",
+        staff: [
+            { name: "Juan Carlos Corazón", defaultShift: { text: "Vacaciones", type: "vacation" } },
+            { name: "José Luis Huerta", defaultShift: { text: "OFF", type: "off" } },
+            { name: "Francisco Tinajero", defaultShift: { text: "9 pm - 6 am", type: "night" } },
+            { name: "Ulises De La Peña", defaultShift: { text: "6 am - 3 pm", type: "morning" } },
+            { name: "Diego Gonzalez", defaultShift: { text: "2 pm - 11 pm", type: "afternoon" } }
+        ]
+    }
+];
+
+const DINNER_COLOR_PALETTE = [
+    { name: "Amarillo", hex: "#fbbf24" },
+    { name: "Naranja", hex: "#fed7aa" },
+    { name: "Rojo", hex: "#fca5a5" },
+    { name: "Rosa", hex: "#fbcfe8" },
+    { name: "Morado", hex: "#e9d5ff" },
+    { name: "Azul", hex: "#bae6fd" },
+    { name: "Verde", hex: "#bbf7d0" },
+    { name: "Gris", hex: "#e2e8f0" }
+];
+const DEFAULT_DINNER_COLOR = "#fbbf24";
+
+const STORAGE_KEY = 'operational_schedule_data_v8';
+let currentStartDate = getMondayDateStr(new Date());
+let currentData = {
+    dinners: Array(7).fill("Beach House a la carte"),
+    dinnerColors: Array(7).fill(DEFAULT_DINNER_COLOR),
+    events: Array(7).fill("--"),
+    occupancy: [24, 25, 15, 20, 28, 33, 31],
+    departments: []
+};
+let globalStaffRegistry = JSON.parse(JSON.stringify(initialStaffRegistry));
+
+let activeEditCell = null;
+let activeOccupancyIdx = null;
+let activeDinnerIdx = null;
+let activeEventIdx = null;
+let autosaveTimer = null;
+let currentListenerRef = null;
+let staffListenerRef = null;
+
+function ensureDinnerColorsArray() {
+    if (!Array.isArray(currentData.dinnerColors)) {
+        currentData.dinnerColors = Array(7).fill(DEFAULT_DINNER_COLOR);
+    }
+    for (let i = 0; i < 7; i++) {
+        if (!currentData.dinnerColors[i]) {
+            currentData.dinnerColors[i] = DEFAULT_DINNER_COLOR;
+        }
+    }
+}
+
+function getMondayDateStr(d) {
+    let date = new Date(d);
+    let day = date.getDay();
+    let diff = date.getDate() - day + (day === 0 ? -6 : 1);
+    let monday = new Date(date.setDate(diff));
+    let year = monday.getFullYear();
+    let month = String(monday.getMonth() + 1).padStart(2, '0');
+    let dayNum = String(monday.getDate()).padStart(2, '0');
+    return `${year}-${month}-${dayNum}`;
+}
+
+function initFirebaseSyncForCurrentWeek() {
+    const statusEl = document.getElementById('sync-status');
+    statusEl.textContent = "Conectando a Firebase...";
+    statusEl.className = "text-amber-400 font-medium animate-pulse";
+
+    let weekId = getMondayDateStr(new Date(currentStartDate + "T00:00:00"));
+    currentStartDate = weekId;
+
+    if (staffListenerRef) staffListenerRef.off();
+    staffListenerRef = database.ref('staff_registry');
+    staffListenerRef.on('value', (snapshot) => {
+        const regData = snapshot.val();
+        if (regData && Array.isArray(regData)) {
+            globalStaffRegistry = regData;
+        } else {
+            database.ref('staff_registry').set(initialStaffRegistry);
+            globalStaffRegistry = JSON.parse(JSON.stringify(initialStaffRegistry));
+        }
+        loadWeekData(weekId);
+    }, (error) => {
+        let localStaff = localStorage.getItem(STORAGE_KEY + '_global_staff');
+        if (localStaff) {
+            try { globalStaffRegistry = JSON.parse(localStaff); } catch (e) {}
+        }
+        loadWeekData(weekId);
+    });
+}
+
+function loadWeekData(weekId) {
+    if (currentListenerRef) currentListenerRef.off();
+    currentListenerRef = database.ref('schedules/' + weekId);
+
+    currentListenerRef.on('value', (snapshot) => {
+        const firebaseData = snapshot.val();
+        const statusEl = document.getElementById('sync-status');
+
+        if (firebaseData && firebaseData.occupancy) {
+            currentData = firebaseData;
+            ensureDinnerColorsArray();
+            reconcileDepartmentsWithGlobalStaff();
+            statusEl.textContent = "Sincronizado con Firebase en tiempo real";
+            statusEl.className = "text-emerald-400 font-medium";
+        } else {
+            currentData = {
+                startDate: weekId,
+                dinners: ["Beach House a la carte", "Beach House a la carte", "Beach House a la carte", "Beach House a la carte", "Burger Night at Bouchie's", "Nursery", "Beach House a la carte"],
+                dinnerColors: Array(7).fill(DEFAULT_DINNER_COLOR),
+                events: Array(7).fill("--"),
+                occupancy: [24, 25, 15, 20, 28, 33, 31],
+                departments: JSON.parse(JSON.stringify(globalStaffRegistry))
+            };
+            currentData.departments.forEach(dept => {
+                dept.staff.forEach(st => {
+                    let def = st.defaultShift || { text: "OFF", type: "off" };
+                    st.shifts = Array(7).fill(JSON.parse(JSON.stringify(def)));
+                });
+            });
+            database.ref('schedules/' + weekId).set(currentData);
+            statusEl.textContent = "Sincronizado con Firebase (Nuevo)";
+            statusEl.className = "text-emerald-400 font-medium";
+        }
+        renderApp();
+        document.getElementById('last-update-time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }, (error) => {
+        document.getElementById('sync-status').textContent = "Modo Offline (LocalStorage)";
+        document.getElementById('sync-status').className = "text-rose-400 font-medium";
+        loadFallbackLocal(weekId);
+    });
+}
+
+function reconcileDepartmentsWithGlobalStaff() {
+    let updatedDepts = [];
+    globalStaffRegistry.forEach(gDept => {
+        let existingDept = currentData.departments.find(d => d.name === gDept.name);
+        let staffList = [];
+        gDept.staff.forEach(gStaff => {
+            let existingStaff = existingDept ? existingDept.staff.find(s => s.name === gStaff.name) : null;
+            if (existingStaff) {
+                staffList.push(existingStaff);
+            } else {
+                let def = gStaff.defaultShift || { text: "OFF", type: "off" };
+                staffList.push({
+                    name: gStaff.name,
+                    defaultShift: def,
+                    shifts: Array(7).fill(JSON.parse(JSON.stringify(def)))
+                });
+            }
+        });
+        updatedDepts.push({ name: gDept.name, staff: staffList });
+    });
+    currentData.departments = updatedDepts;
+}
+
+function loadFallbackLocal(weekId) {
+    const local = localStorage.getItem(STORAGE_KEY + '_' + weekId);
+    if (local) {
+        try {
+            currentData = JSON.parse(local);
+            ensureDinnerColorsArray();
+        } catch (e) {}
+    }
+    renderApp();
+}
+
+function getFormattedWeekDays() {
+    const daysNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+    let baseDate = new Date(currentStartDate + "T00:00:00");
+    let formattedDays = [];
+    let weekDates = [];
+
+    for (let i = 0; i < 7; i++) {
+        let d = new Date(baseDate);
+        d.setDate(baseDate.getDate() + i);
+        weekDates.push(new Date(d));
+        formattedDays.push(`${daysNames[i]} ${d.getDate()}`);
+    }
+
+    let startD = weekDates[0];
+    let endD = weekDates[6];
+    let titleRange = (startD.getMonth() === endD.getMonth())
+        ? `${monthNames[startD.getMonth()]} ${startD.getDate()} – ${endD.getDate()}, ${endD.getFullYear()}`
+        : `${monthNames[startD.getMonth()]} ${startD.getDate()} – ${monthNames[endD.getMonth()]} ${endD.getDate()}, ${endD.getFullYear()}`;
+
+    return { days: formattedDays, weekTitle: `Horario ${titleRange}` };
+}
+
+function saveData() {
+    ensureDinnerColorsArray();
+    let weekId = getMondayDateStr(new Date(currentStartDate + "T00:00:00"));
+    localStorage.setItem(STORAGE_KEY + '_' + weekId, JSON.stringify(currentData));
+    localStorage.setItem(STORAGE_KEY + '_global_staff', JSON.stringify(globalStaffRegistry));
+
+    database.ref('staff_registry').set(globalStaffRegistry).catch(e => {});
+    database.ref('schedules/' + weekId).set(currentData).catch(e => {});
+}
+
+function triggerAutosave() {
+    if (autosaveTimer) clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(() => saveData(), 800);
+}
+
+function manualSaveData() {
+    if (autosaveTimer) clearTimeout(autosaveTimer);
+    saveData();
+    showToast("¡Cambios guardados y sincronizados en Firebase!");
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center space-x-2 animate-bounce';
+    toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${message}</span>`;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// --- GESTIÓN GLOBAL DE PERSONAL Y DEPARTAMENTOS ---
+function openStaffManagerModal() {
+    renderStaffManagerList();
+    renderDepartmentSelectOptions();
+    document.getElementById('staff-manager-modal').classList.remove('hidden');
+}
+function closeStaffManagerModal() { document.getElementById('staff-manager-modal').classList.add('hidden'); }
+
+function renderDepartmentSelectOptions() {
+    const selectEl = document.getElementById('new-staff-dept');
+    let html = '';
+    globalStaffRegistry.forEach(dept => {
+        html += `<option value="${dept.name}">${dept.name}</option>`;
+    });
+    selectEl.innerHTML = html;
+}
+
+function addNewDepartment() {
+    const inputEl = document.getElementById('new-dept-name');
+    const deptName = inputEl.value.trim().toUpperCase();
+
+    if (!deptName) {
+        showToast("Por favor ingresa el nombre del departamento.");
+        return;
+    }
+
+    let exists = globalStaffRegistry.some(d => d.name === deptName);
+    if (exists) {
+        showToast("Este departamento ya existe.");
+        return;
+    }
+
+    globalStaffRegistry.push({
+        name: deptName,
+        staff: []
+    });
+
+    triggerAutosave();
+    reconcileDepartmentsWithGlobalStaff();
+    renderApp();
+    renderStaffManagerList();
+    renderDepartmentSelectOptions();
+    inputEl.value = "";
+    showToast(`Departamento ${deptName} creado globalmente.`);
+}
+
+function addNewStaffMember() {
+    const nameInput = document.getElementById('new-staff-name');
+    const deptSelect = document.getElementById('new-staff-dept');
+    const name = nameInput.value.trim();
+    const deptName = deptSelect.value;
+
+    if (!name) {
+        showToast("Por favor ingresa el nombre del colaborador.");
+        return;
+    }
+
+    const gDept = globalStaffRegistry.find(d => d.name === deptName);
+    if (gDept) {
+        gDept.staff.push({
+            name: name,
+            defaultShift: { text: "OFF", type: "off" },
+            shifts: Array(7).fill({ text: "OFF", type: "off" })
+        });
+        triggerAutosave();
+        reconcileDepartmentsWithGlobalStaff();
+        renderApp();
+        renderStaffManagerList();
+        nameInput.value = "";
+        showToast(`Colaborador ${name} registrado globalmente.`);
+    }
+}
+
+function deleteStaffMember(dIdx, sIdx) {
+    let staffName = globalStaffRegistry[dIdx].staff[sIdx].name;
+    if (confirm(`¿Eliminar permanentemente a ${staffName} de la plantilla global?`)) {
+        globalStaffRegistry[dIdx].staff.splice(sIdx, 1);
+        triggerAutosave();
+        reconcileDepartmentsWithGlobalStaff();
+        renderApp();
+        renderStaffManagerList();
+        showToast("Colaborador eliminado.");
+    }
+}
+
+function deleteDepartment(dIdx) {
+    let deptName = globalStaffRegistry[dIdx].name;
+    if (confirm(`¿Estás seguro de eliminar el departamento ${deptName} y todo su personal?`)) {
+        globalStaffRegistry.splice(dIdx, 1);
+        triggerAutosave();
+        reconcileDepartmentsWithGlobalStaff();
+        renderApp();
+        renderStaffManagerList();
+        renderDepartmentSelectOptions();
+        showToast("Departamento eliminado.");
+    }
+}
+
+function renderStaffManagerList() {
+    const container = document.getElementById('staff-manager-list');
+    let html = '';
+
+    globalStaffRegistry.forEach((dept, dIdx) => {
+        html += `<div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">`;
+        html += `<div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex justify-between items-center">`;
+        html += `<span class="text-xs font-bold text-slate-800 uppercase tracking-wide"><i class="fa-solid fa-users-rectangle mr-1.5 text-indigo-600"></i> ${dept.name} (${dept.staff.length})</span>`;
+        if (globalStaffRegistry.length > 1) {
+            html += `<button onclick="deleteDepartment(${dIdx})" class="text-rose-500 hover:text-rose-700 text-xs px-2 py-1 rounded transition" title="Eliminar departamento"><i class="fa-solid fa-trash-can mr-1"></i> Eliminar Área</button>`;
+        }
+        html += `</div>`;
+        html += `<div class="p-3 divide-y divide-slate-100">`;
+
+        if (dept.staff.length === 0) {
+            html += `<p class="text-xs text-slate-400 py-2 text-center italic">Sin personal en este departamento.</p>`;
+        } else {
+            dept.staff.forEach((member, sIdx) => {
+                html += `<div class="py-2 flex items-center justify-between gap-3">`;
+                html += `<span class="text-xs font-semibold text-slate-700">${member.name}</span>`;
+                html += `<button onclick="deleteStaffMember(${dIdx}, ${sIdx})" class="text-rose-500 hover:text-rose-700 text-xs px-2 py-1 rounded hover:bg-rose-50 transition" title="Eliminar empleado"><i class="fa-solid fa-user-minus"></i></button>`;
+                html += `</div>`;
+            });
+        }
+        html += `</div></div>`;
+    });
+
+    container.innerHTML = html;
+}
+
+// --- AUTO-PLANIFICADOR INTELIGENTE CON BLOQUES ESTABLES E INERCIA DE TURNO ---
+function autoPlanWeek() {
+    if (!confirm("¿Ejecutar Auto-Planificador con bloques estables e inercia de turno (Regla de Oro)?")) return;
+
+    let occupancyWithIndex = currentData.occupancy.map((occ, idx) => ({ occ, idx }));
+    occupancyWithIndex.sort((a, b) => a.occ - b.occ);
+
+    let calmDay1 = occupancyWithIndex[0].idx;
+    let calmDay2 = occupancyWithIndex[1].idx;
+
+    currentData.departments.forEach(dept => {
+        let deptNameUpper = dept.name.toUpperCase();
+
+        if (deptNameUpper.includes("SEGURIDAD") || deptNameUpper.includes("BELLMANS")) {
+            let staffList = dept.staff;
+
+            staffList.forEach((member, staffIdx) => {
+                let isVacation = member.shifts.some(s => s.type === 'vacation');
+                if (isVacation) return;
+
+                let assignedShift;
+                if (deptNameUpper.includes("SEGURIDAD")) {
+                    let blockType = staffIdx % 3;
+                    if (blockType === 0) assignedShift = { text: "6 am - 3 pm", type: "morning" };
+                    else if (blockType === 1) assignedShift = { text: "2 pm - 11 pm", type: "afternoon" };
+                    else assignedShift = { text: "9 pm - 6 am", type: "night" };
+                } else {
+                    let blockType = staffIdx % 2;
+                    if (blockType === 0) assignedShift = { text: "7 am - 4 pm", type: "morning" };
+                    else assignedShift = { text: "2 pm - 11 pm", type: "afternoon" };
+                }
+
+                for (let d = 0; d < 7; d++) {
+                    member.shifts[d] = JSON.parse(JSON.stringify(assignedShift));
+                }
+
+                let offDay1 = (calmDay1 + staffIdx) % 7;
+                let offDay2 = (calmDay2 + staffIdx * 2) % 7;
+                if (offDay1 === offDay2) {
+                    offDay2 = (offDay2 + 1) % 7;
+                }
+
+                member.shifts[offDay1] = { text: "OFF", type: "off" };
+                member.shifts[offDay2] = { text: "OFF", type: "off" };
+            });
+        }
+    });
+
+    ensureInbreakableCoverage();
+
+    triggerAutosave();
+    renderApp();
+    showToast("✨ ¡Auto-Planificador con bloques estables aplicado con éxito!");
+}
+
+function ensureInbreakableCoverage() {
+    currentData.departments.forEach(dept => {
+        let deptName = dept.name.toUpperCase();
+        if (deptName.includes("SEGURIDAD") || deptName.includes("BELLMANS")) {
+            for (let d = 0; d < 7; d++) {
+                let hasMorning = false, hasAfternoon = false, hasNight = deptName.includes("BELLMANS") ? true : false;
+
+                dept.staff.forEach(st => {
+                    if (!st.shifts[d].text.includes('Vacaciones')) {
+                        let sType = st.shifts[d].type;
+                        if (sType === 'morning') hasMorning = true;
+                        if (sType === 'afternoon') hasAfternoon = true;
+                        if (sType === 'night') hasNight = true;
+                    }
+                });
+
+                if (!hasMorning) {
+                    let available = dept.staff.find(st => st.shifts[d].text.includes('OFF') && !st.shifts[d].text.includes('Vacaciones'));
+                    if (available) {
+                        available.shifts[d] = deptName.includes("SEGURIDAD") ? { text: "6 am - 3 pm", type: "morning" } : { text: "7 am - 4 pm", type: "morning" };
+                    }
+                }
+                if (!hasAfternoon) {
+                    let available = dept.staff.find(st => st.shifts[d].text.includes('OFF') && !st.shifts[d].text.includes('Vacaciones'));
+                    if (available) {
+                        available.shifts[d] = { text: "2 pm - 11 pm", type: "afternoon" };
+                    }
+                }
+                if (deptName.includes("SEGURIDAD") && !hasNight) {
+                    let available = dept.staff.find(st => st.shifts[d].text.includes('OFF') && !st.shifts[d].text.includes('Vacaciones'));
+                    if (available) {
+                        available.shifts[d] = { text: "9 pm - 6 am", type: "night" };
+                    }
+                }
+            }
+        }
+    });
+}
+
+function renderApp() {
+    if (!currentData || !currentData.departments || !currentData.occupancy) return;
+    ensureDinnerColorsArray();
+
+    const weekInfo = getFormattedWeekDays();
+    document.getElementById('table-main-title').textContent = weekInfo.weekTitle;
+    document.getElementById('week-display-label').textContent = weekInfo.weekTitle.replace("Horario ", "");
+
+    let totalStaffCount = 0;
+    currentData.departments.forEach(d => totalStaffCount += d.staff.length);
+    document.getElementById('total-staff-count').innerHTML = `${totalStaffCount} <span class="text-[11px] font-normal text-slate-500">empleados</span>`;
+
+    const table = document.getElementById('schedule-table');
+    let html = '';
+
+    html += `<tr class="bg-teal-400 text-slate-900 font-bold border-b border-teal-500">`;
+    html += `<td class="py-2 px-3 border-r border-teal-500">Días</td>`;
+    weekInfo.days.forEach(day => html += `<td class="py-2 px-2 border-r border-teal-500">${day}</td>`);
+    html += `</tr>`;
+
+    html += `<tr class="bg-amber-400 text-slate-900 font-bold border-b border-amber-500">`;
+    html += `<td class="py-2.5 px-3 border-r border-amber-500">Dinners</td>`;
+    currentData.dinners.forEach((dinner, idx) => {
+        let bgColor = currentData.dinnerColors[idx] || DEFAULT_DINNER_COLOR;
+        html += `<td style="background-color: ${bgColor};" class="py-2 px-2 border-r border-amber-500 text-[11px] font-semibold text-slate-900 cursor-pointer hover:brightness-95 transition relative group" onclick="openDinnerModal(${idx})">`;
+        html += `<div class="whitespace-normal leading-tight px-1"><span>${dinner}</span></div><span class="absolute right-1 top-1 opacity-0 group-hover:opacity-100 text-[9px] text-slate-900"><i class="fa-solid fa-pen"></i></span></td>`;
+    });
+    html += `</tr>`;
+
+    html += `<tr class="bg-teal-300 text-slate-900 font-medium border-b border-teal-400">`;
+    html += `<td class="py-2.5 px-3 border-r border-teal-400 font-semibold">Evento</td>`;
+    currentData.events.forEach((ev, idx) => {
+        html += `<td class="py-2 px-2 border-r border-teal-400 cursor-pointer hover:bg-teal-200 transition relative group" onclick="openEventModal(${idx})">`;
+        html += `<div class="whitespace-normal leading-tight px-1"><span>${ev}</span></div><span class="absolute right-1 top-1 opacity-0 group-hover:opacity-100 text-[9px] text-teal-900"><i class="fa-solid fa-pen"></i></span></td>`;
+    });
+    html += `</tr>`;
+
+    html += `<tr class="bg-sky-400 text-slate-900 font-bold border-b-2 border-indigo-900">`;
+    html += `<td class="py-2 px-3 border-r border-sky-500">BH Ocupación</td>`;
+    currentData.occupancy.forEach((occ, idx) => {
+        html += `<td class="py-2 px-2 border-r border-sky-500 font-bold text-indigo-950 cursor-pointer hover:bg-sky-300 transition relative group" onclick="openOccupancyModal(${idx})">`;
+        html += `<span>${occ}</span><span class="absolute right-1 top-1 opacity-0 group-hover:opacity-100 text-[9px] text-indigo-900"><i class="fa-solid fa-pen"></i></span></td>`;
+    });
+    html += `</tr>`;
+
+    currentData.departments.forEach((dept, dIdx) => {
+        html += `<tr class="bg-indigo-950 text-white font-bold text-center"><td colspan="8" class="py-2.5 px-3 tracking-wider text-[13px] uppercase">${dept.name}</td></tr>`;
+
+        dept.staff.forEach((member, sIdx) => {
+            html += `<tr class="border-b border-slate-200 hover:bg-slate-50/80 transition">`;
+            html += `<td class="py-2 px-3 font-semibold text-slate-700 text-left border-r border-slate-200 bg-slate-50/60 truncate">${member.name}</td>`;
+
+            member.shifts.forEach((shift, dayIdx) => {
+                let cssClass = '';
+                if (shift.type === 'morning') cssClass = 'shift-morning';
+                else if (shift.type === 'afternoon') cssClass = 'shift-afternoon';
+                else if (shift.type === 'night') cssClass = 'shift-night';
+                else if (shift.type === 'vacation') cssClass = 'shift-vacation';
+                else if (shift.type === 'off') cssClass = 'shift-off';
+                else if (shift.type === 'spa') cssClass = 'shift-spa';
+
+                html += `<td class="py-2 px-1.5 border-r border-slate-200 text-[11px] relative has-tooltip cursor-pointer interactive-cell rounded-md m-0.5 ${cssClass}" onclick="openEditModal(${dIdx}, ${sIdx}, ${dayIdx})">`;
+                html += `<div class="whitespace-normal leading-tight">${shift.text.replace('\n', '<br>')}</div></td>`;
+            });
+            html += `</tr>`;
+        });
+    });
+
+    table.innerHTML = html;
+    renderPeakIndicators(weekInfo.days);
+    calculateLaborWarnings(weekInfo.days);
+    runOperationalIntelligence(weekInfo.days);
+}
+
+// --- MOTOR DE INTELIGENCIA OPERATIVA ---
+function getOccupancyCategory(occ) {
+    if (occ < 50) return { label: "Muy Baja", class: "bg-blue-100 text-blue-800 border-blue-300" };
+    if (occ < 90) return { label: "Normal", class: "bg-emerald-100 text-emerald-800 border-emerald-300" };
+    if (occ < 150) return { label: "Media", class: "bg-amber-100 text-amber-800 border-amber-300" };
+    if (occ < 250) return { label: "Alta", class: "bg-orange-100 text-orange-800 border-orange-300" };
+    return { label: "Extrema", class: "bg-rose-100 text-rose-800 border-rose-300 font-bold" };
+}
+
+function runOperationalIntelligence(daysList) {
+    let shortages = [];
+    let surpluses = [];
+    let recommendations = [];
+
+    currentData.occupancy.forEach((occ, dayIdx) => {
+        let dayName = daysList[dayIdx];
+        let eventText = currentData.events[dayIdx] || "--";
+        let cat = getOccupancyCategory(occ);
+
+        let activeStaff = 0;
+        currentData.departments.forEach(dept => {
+            dept.staff.forEach(st => {
+                if (!st.shifts[dayIdx].text.includes('OFF') && !st.shifts[dayIdx].text.includes('Vacaciones')) {
+                    activeStaff++;
+                }
+            });
+        });
+
+        if (occ >= 150 || eventText !== "--") {
+            shortages.push({
+                title: `Refuerzo Requerido en ${dayName}`,
+                desc: `Ocupación ${cat.label} (${occ} pax)${eventText !== '--' ? ' con Evento: ' + eventText : ''}. Plantilla activa: ${activeStaff} elementos.`
+            });
+        }
+
+        if (occ < 90 && activeStaff > 9) {
+            surpluses.push({
+                title: `Exceso Operativo en ${dayName}`,
+                desc: `Ocupación ${cat.label} (${occ} huéspedes) con ${activeStaff} elementos. Oportunidad de rotar descansos.`
+            });
+        }
+    });
+
+    const maxOcc = Math.max(...currentData.occupancy);
+    const maxIdx = currentData.occupancy.indexOf(maxOcc);
+    recommendations.push({
+        title: `Pico Semanal (${daysList[maxIdx]})`,
+        desc: `Se registran ${maxOcc} huéspedes. Asegurar supervisión en accesos de seguridad y apoyo total en Bellman.`
+    });
+
+    document.getElementById('shortage-count').textContent = shortages.length;
+    document.getElementById('shortage-alerts-list').innerHTML = shortages.length === 0 ? `<p class="text-xs text-indigo-300 italic">Sin alertas de escasez.</p>` : shortages.map(s => `<div class="bg-rose-950/60 p-2.5 rounded-lg border border-rose-800/60"><strong class="text-rose-200 block text-[11px]">${s.title}</strong><span class="text-rose-300/90 text-[10px]">${s.desc}</span></div>`).join('');
+
+    document.getElementById('surplus-count').textContent = surpluses.length;
+    document.getElementById('surplus-alerts-list').innerHTML = surpluses.length === 0 ? `<p class="text-xs text-indigo-300 italic">Sin excesos detectados.</p>` : surpluses.map(s => `<div class="bg-sky-950/60 p-2.5 rounded-lg border border-sky-800/60"><strong class="text-sky-200 block text-[11px]">${s.title}</strong><span class="text-sky-300/90 text-[10px]">${s.desc}</span></div>`).join('');
+
+    document.getElementById('recommendations-list').innerHTML = recommendations.map(r => `<div class="bg-emerald-950/50 p-2.5 rounded-lg border border-emerald-800/50"><strong class="text-emerald-200 block text-[11px]">${r.title}</strong><span class="text-emerald-300/90 text-[10px]">${r.desc}</span></div>`).join('');
+}
+
+function calculateLaborWarnings(daysList) {
+    let warnings = [];
+    if (currentData && currentData.departments) {
+        currentData.departments.forEach(dept => {
+            let deptName = dept.name.toUpperCase();
+            if (deptName.includes("SEGURIDAD") || deptName.includes("BELLMANS")) {
+                for (let d = 0; d < 7; d++) {
+                    let hasMorning = false, hasAfternoon = false, hasNight = deptName.includes("BELLMANS") ? true : false;
+                    dept.staff.forEach(st => {
+                        if (!st.shifts[d].text.includes('Vacaciones')) {
+                            let sType = st.shifts[d].type;
+                            if (sType === 'morning') hasMorning = true;
+                            if (sType === 'afternoon') hasAfternoon = true;
+                            if (sType === 'night') hasNight = true;
+                        }
+                    });
+                    if (!hasMorning || !hasAfternoon || !hasNight) {
+                        warnings.push({ title: `${dept.name} (${daysList[d]})`, desc: `Falta cobertura obligatoria en algún turno crítico.` });
+                    }
+                }
+            }
+        });
+    }
+    document.getElementById('labor-warnings-count').textContent = warnings.length;
+    const warningsContent = document.getElementById('warnings-content');
+    if (warningsContent) {
+        warningsContent.innerHTML = warnings.length === 0 ? `<p class="text-xs text-slate-500 text-center py-4">¡Excelente! Cobertura 24/7 garantizada y turnos cubiertos correctamente.</p>` : warnings.map(w => `<div class="p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-start space-x-3"><div class="text-amber-600 mt-0.5"><i class="fa-solid fa-triangle-exclamation"></i></div><div><h4 class="text-xs font-bold text-amber-900">${w.title}</h4><p class="text-xs text-amber-800 mt-0.5">${w.desc}</p></div></div>`).join('');
+    }
+}
+
+function changeWeek(direction) {
+    let baseDate = new Date(currentStartDate + "T00:00:00");
+    baseDate.setDate(baseDate.getDate() + (direction * 7));
+    currentStartDate = getMondayDateStr(baseDate);
+    initFirebaseSyncForCurrentWeek();
+    showToast(direction > 0 ? "Avanzando a la semana siguiente..." : "Retrocediendo a la semana anterior...");
+}
+
+// --- MODALES Y ACCIONES ---
+function openOccupancyModal(idx) {
+    activeOccupancyIdx = idx;
+    const weekInfo = getFormattedWeekDays();
+    document.getElementById('occupancy-target-label').textContent = `Ocupación para ${weekInfo.days[idx]}`;
+    document.getElementById('occupancy-input-value').value = currentData.occupancy[idx];
+    document.getElementById('occupancy-modal').classList.remove('hidden');
+}
+function closeOccupancyModal() { document.getElementById('occupancy-modal').classList.add('hidden'); activeOccupancyIdx = null; }
+function saveOccupancyEdit() {
+    if (activeOccupancyIdx === null) return;
+    let val = parseInt(document.getElementById('occupancy-input-value').value);
+    if (!isNaN(val)) {
+        currentData.occupancy[activeOccupancyIdx] = val;
+        triggerAutosave();
+        renderApp();
+        showToast("Ocupación actualizada.");
+    }
+    closeOccupancyModal();
+}
+
+function renderDinnerColorPalette(selectedColor) {
+    const paletteEl = document.getElementById('dinner-color-palette');
+    const activeHex = (selectedColor || DEFAULT_DINNER_COLOR).toLowerCase();
+    paletteEl.innerHTML = DINNER_COLOR_PALETTE.map(c => {
+        const isSelected = c.hex.toLowerCase() === activeHex;
+        const ringClass = isSelected ? 'ring-2 ring-offset-2 ring-slate-900 scale-110' : 'border border-slate-300 hover:scale-105';
+        return `<button type="button" onclick="selectDinnerColor('${c.hex}')" title="${c.name}" style="background-color: ${c.hex};" class="w-8 h-8 rounded-full transition ${ringClass}"></button>`;
+    }).join('');
+}
+
+function selectDinnerColor(hex) {
+    document.getElementById('dinner-color-value').value = hex;
+    renderDinnerColorPalette(hex);
+}
+
+function openDinnerModal(idx) {
+    activeDinnerIdx = idx;
+    ensureDinnerColorsArray();
+    const weekInfo = getFormattedWeekDays();
+    document.getElementById('dinner-target-label').textContent = `Dinner para ${weekInfo.days[idx]}`;
+    document.getElementById('dinner-input-value').value = currentData.dinners[idx];
+    const currentColor = currentData.dinnerColors[idx] || DEFAULT_DINNER_COLOR;
+    document.getElementById('dinner-color-value').value = currentColor;
+    renderDinnerColorPalette(currentColor);
+    document.getElementById('dinner-modal').classList.remove('hidden');
+}
+function onDinnerPresetChange() {
+    let sel = document.getElementById('dinner-preset-select').value;
+    let inp = document.getElementById('dinner-input-value');
+    if (sel !== "Custom") { inp.value = sel; inp.disabled = true; } else { inp.disabled = false; inp.value = ""; inp.focus(); }
+}
+function closeDinnerModal() { document.getElementById('dinner-modal').classList.add('hidden'); activeDinnerIdx = null; }
+function saveDinnerEdit() {
+    if (activeDinnerIdx === null) return;
+    ensureDinnerColorsArray();
+    let val = document.getElementById('dinner-input-value').value.trim();
+    let selectedColor = document.getElementById('dinner-color-value').value || DEFAULT_DINNER_COLOR;
+    if (val) {
+        currentData.dinners[activeDinnerIdx] = val;
+        currentData.dinnerColors[activeDinnerIdx] = selectedColor;
+        triggerAutosave();
+        renderApp();
+        showToast("Dinner actualizado.");
+    }
+    closeDinnerModal();
+}
+
+function openEventModal(idx) {
+    activeEventIdx = idx;
+    const weekInfo = getFormattedWeekDays();
+    document.getElementById('event-target-label').textContent = `Evento para ${weekInfo.days[idx]}`;
+    document.getElementById('event-input-value').value = currentData.events[idx];
+    document.getElementById('event-modal').classList.remove('hidden');
+}
+function onEventPresetChange() {
+    let sel = document.getElementById('event-preset-select').value;
+    let inp = document.getElementById('event-input-value');
+    if (sel !== "Custom") { inp.value = sel; inp.disabled = true; } else { inp.disabled = false; inp.value = ""; inp.focus(); }
+}
+function closeEventModal() { document.getElementById('event-modal').classList.add('hidden'); activeEventIdx = null; }
+function saveEventEdit() {
+    if (activeEventIdx === null) return;
+    let val = document.getElementById('event-input-value').value.trim();
+    if (val) {
+        currentData.events[activeEventIdx] = val;
+        triggerAutosave();
+        renderApp();
+        showToast("Evento actualizado.");
+    }
+    closeEventModal();
+}
+
+function renderPeakIndicators(daysList) {
+    const container = document.getElementById('peak-occupancy-indicators');
+    let html = '';
+    currentData.occupancy.forEach((occ, idx) => {
+        let dayShort = daysList[idx].split(' ')[0].substring(0, 3);
+        let cat = getOccupancyCategory(occ);
+        html += `<div class="p-1.5 rounded-lg border ${cat.class} flex flex-col items-center justify-center">`;
+        html += `<span class="text-[9px] uppercase font-semibold">${dayShort}</span><span class="text-xs font-bold mt-0.5">${occ}</span></div>`;
+    });
+    container.innerHTML = html;
+}
+
+function toggleIntelligencePanel() {
+    const body = document.getElementById('intelligence-panel-body');
+    const chevron = document.getElementById('intel-chevron');
+    const text = document.getElementById('intel-toggle-text');
+    if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        chevron.className = "fa-solid fa-chevron-down mr-1.5";
+        text.textContent = "Ocultar Panel";
+    } else {
+        body.classList.add('hidden');
+        chevron.className = "fa-solid fa-chevron-right mr-1.5";
+        text.textContent = "Mostrar Panel";
+    }
+}
+
+function openWarningsModal() { document.getElementById('warnings-modal').classList.remove('hidden'); }
+function closeWarningsModal() { document.getElementById('warnings-modal').classList.add('hidden'); }
+function openSummaryModal() { document.getElementById('summary-modal').classList.remove('hidden'); }
+function closeSummaryModal() { document.getElementById('summary-modal').classList.add('hidden'); }
+
+function openEditModal(dIdx, sIdx, dayIdx) {
+    activeEditCell = { dIdx, sIdx, dayIdx };
+    const shift = currentData.departments[dIdx].staff[sIdx].shifts[dayIdx];
+    document.getElementById('edit-target-label').textContent = `${currentData.departments[dIdx].staff[sIdx].name}`;
+    document.getElementById('edit-input-value').value = shift.text;
+    document.getElementById('edit-note-value').value = "";
+    document.getElementById('edit-modal').classList.remove('hidden');
+}
+function closeEditModal() { document.getElementById('edit-modal').classList.add('hidden'); }
+
+function selectPresetShift(txt, type) {
+    if (!activeEditCell) return;
+    const { dIdx, sIdx, dayIdx } = activeEditCell;
+    currentData.departments[dIdx].staff[sIdx].shifts[dayIdx] = { text: txt, type: type };
+    triggerAutosave();
+    renderApp();
+    closeEditModal();
+    showToast("Turno actualizado.");
+}
+
+function saveCellEdit() {
+    if (!activeEditCell) return;
+    const { dIdx, sIdx, dayIdx } = activeEditCell;
+    let mainVal = document.getElementById('edit-input-value').value.trim();
+    let noteVal = document.getElementById('edit-note-value').value.trim();
+
+    let finalVal = mainVal;
+    let detectedType = 'morning';
+
+    if (mainVal.includes('pm') || mainVal.includes('PM')) detectedType = 'afternoon';
+    if (mainVal.includes('9 pm') || mainVal.includes('11 pm')) detectedType = 'night';
+    if (mainVal.toUpperCase() === 'OFF') detectedType = 'off';
+    if (mainVal.toUpperCase().includes('VACACIONES')) detectedType = 'vacation';
+    if (mainVal.includes('9 am - 6 pm')) detectedType = 'spa';
+
+    if (noteVal) {
+        if (!noteVal.startsWith('(')) noteVal = '(' + noteVal;
+        if (!noteVal.endsWith(')')) noteVal = noteVal + ')';
+        finalVal = mainVal + '\n' + noteVal;
+    }
+
+    currentData.departments[dIdx].staff[sIdx].shifts[dayIdx] = { text: finalVal, type: detectedType };
+    triggerAutosave();
+    renderApp();
+    closeEditModal();
+    showToast("Turno guardado con éxito.");
+}
+
+function exportToWhatsApp() {
+    showToast("Generando imagen completa...");
+    const targetEl = document.getElementById('schedule-export-container');
+
+    html2canvas(targetEl, {
+        scale: 2,
+        useCORS: true,
+        windowWidth: targetEl.scrollWidth,
+        onclone: (clonedDoc) => {
+            let clonedEl = clonedDoc.getElementById('schedule-export-container');
+            clonedEl.style.maxHeight = 'none';
+            clonedEl.style.overflow = 'visible';
+        }
+    }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'Horario_Operativo_BeachHouse.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    });
+}
+
+window.onload = function () {
+    initFirebaseSyncForCurrentWeek();
+};
   </script>
 </body>
 </html>
